@@ -1,0 +1,90 @@
+import { NextRequest, NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
+import { storeOTP } from '@/lib/otp-store';
+import { Redis } from '@upstash/redis';
+import { Ratelimit } from '@upstash/ratelimit';
+
+// Generate 5-digit OTP
+function generateOTP(): string {
+  return Math.floor(10000 + Math.random() * 90000).toString();
+}
+
+const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL!,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+});
+
+// Max 3 OTP requests per hour per IP
+const ratelimit = new Ratelimit({
+  redis,
+  limiter: Ratelimit.fixedWindow(3, '1h'),
+  prefix: 'admin_send_otp',
+});
+
+export async function POST(request: NextRequest) {
+  try {
+    // Rate limit by IP
+    const ip = request.headers.get('x-forwarded-for') ?? 
+                request.headers.get('x-real-ip') ?? 
+                'unknown';
+
+    const { success: allowed } = await ratelimit.limit(ip);
+
+    if (!allowed) {
+      console.warn(`Send OTP rate limit exceeded for IP: ${ip}`);
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Try again in 1 hour.' },
+        { status: 429 }
+      );
+    }
+    const { email } = await request.json();
+
+    // Verify admin email - only garvitgandhi0313@gmail.com
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+    if (!ADMIN_EMAIL) {
+      return NextResponse.json({ success: false, message: 'Server misconfigured' }, { status: 500 });
+    }
+
+    // Generate OTP
+    const otp = generateOTP();
+
+    console.log('=== SEND OTP DEBUG ===');
+
+    // Store OTP in Redis with 5 minute expiry
+    await storeOTP(ADMIN_EMAIL, otp);
+
+    // Send email using nodemailer
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: ADMIN_EMAIL,
+        pass: process.env.GMAIL_APP_PASSWORD,
+      },
+    });
+
+    await transporter.sendMail({
+      from: ADMIN_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: 'RU Mess Menu - Admin Access Code',
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <h2 style="color: #dc2626;">Admin Access Code</h2>
+          <p>Your verification code is:</p>
+          <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; text-align: center; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #1f2937;">
+            ${otp}
+          </div>
+          <p style="color: #6b7280; margin-top: 20px;">This code will expire in 5 minutes.</p>
+          <p style="color: #dc2626; font-size: 12px; margin-top: 20px;">If you didn't request this code, please ignore this email.</p>
+        </div>
+      `,
+    });
+
+    return NextResponse.json({ success: true, message: 'OTP sent successfully' });
+  } catch (error: any) {
+    console.error('OTP send error:', error);
+    return NextResponse.json(
+      { success: false, message: 'Failed to send OTP', error: error.message },
+      { status: 500 }
+    );
+  }
+}
