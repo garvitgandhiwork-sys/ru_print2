@@ -261,28 +261,6 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Ice Cream"
     ]
   },
-      "Tomato Chutney",
-      "Chapati",
-      "Coconut Ladoo",
-      "Curd"
-    ],
-    "snacks": [
-      "Veg Maggi",
-      "Hot Milk (D)",
-      "Tea (D)",
-      "Coffee Powder"
-    ],
-    "dinner": [
-      "Soup",
-      "Cucumber Carrot Salad",
-      "Palak Moong Dal",
-      "Gobi Matar Dry",
-      "Sambar",
-      "Steamed Rice",
-      "Chapati",
-      "Ice Cream"
-    ]
-  },
   "Sunday": {
     "breakfast": [
       "Watermelon",
