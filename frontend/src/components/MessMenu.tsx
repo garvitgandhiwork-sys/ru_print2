@@ -1562,50 +1562,22 @@ export function MessMenu() {
         </div>
         )}
 
-        {/* ── Get Doom Mask Button ── */}
-        <a
-          href="https://www.newtonbotics.in/orders"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 mb-2 group relative overflow-hidden flex flex-col items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-br from-green-900/90 via-green-800/90 to-green-900/90 border-2 border-yellow-600/50 hover:border-yellow-500 transition-all duration-300 hover:shadow-2xl hover:shadow-yellow-600/20 hover:scale-[1.02] active:scale-[0.98]"
-        >
-          {/* Animated glow effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-500/10 to-transparent animate-shimmer"></div>
-          
-          {/* Top accent line */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-yellow-500 to-transparent"></div>
-          
-          {/* Button content */}
-          <div className="relative flex items-center gap-3">
-            <span className="text-2xl animate-pulse">🎭</span>
-            <span className="text-lg font-black text-yellow-400 tracking-wide uppercase">
-              Get Doom Mask
-            </span>
-            <span className="text-2xl animate-pulse">🎭</span>
-          </div>
-          
-          <span className="relative text-xs text-yellow-200/80 font-semibold">
-            Limited Edition • Click to Order
-          </span>
-          
-          {/* Bottom accent line */}
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-yellow-500 to-transparent"></div>
-          
-          {/* Corner decorations */}
-          <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-yellow-500/50 group-hover:border-yellow-400 transition-colors"></div>
-          <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-yellow-500/50 group-hover:border-yellow-400 transition-colors"></div>
-          <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-yellow-500/50 group-hover:border-yellow-400 transition-colors"></div>
-          <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-yellow-500/50 group-hover:border-yellow-400 transition-colors"></div>
-        </a>
-
         <p className="mt-4 text-xs text-muted-foreground">
           Made with <span aria-label="love">❤️</span> by{" "}
           <span className="font-semibold text-foreground">Garvit Gandhi</span>
         </p>
         
-        <p className="mt-2 text-xs text-muted-foreground/60 text-center">
-          Soup will be served from Next week
-        </p>
+        <div className="mt-3 space-y-1.5 text-center">
+          <p className="text-xs text-muted-foreground/70">
+            1. Chole Bhature will be served next week on Sunday
+          </p>
+          <p className="text-xs text-muted-foreground/70">
+            2. Soup will be served from next week
+          </p>
+          <p className="text-xs text-muted-foreground/70">
+            3. Next menu will upload at 10pm
+          </p>
+        </div>
 
       </div>
 
