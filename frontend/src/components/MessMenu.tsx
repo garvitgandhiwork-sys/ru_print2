@@ -1573,12 +1573,6 @@ export function MessMenu() {
           Made with <span aria-label="love">❤️</span> by{" "}
           <span className="font-semibold text-foreground">Garvit Gandhi</span>
         </p>
-        
-        <div className="mt-3 space-y-1.5 text-center">
-          <p className="text-xs text-muted-foreground/70">
-            1. Soup will be served from this week
-          </p>
-        </div>
 
       </div>
 
