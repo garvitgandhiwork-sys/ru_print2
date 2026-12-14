@@ -1580,33 +1580,11 @@ export function MessMenu() {
           </p>
         </div>
 
-        {/* LHL Assignment Reminder */}
-        <div className="mt-4 mb-2">
-          <p className="text-sm font-bold shiny-lhl-text animate-pulse">
-            ✨ Complete your LHL assignment ✨
-          </p>
-        </div>
-
       </div>
 
 
 
       <style>{`
-        .shiny-lhl-text {
-          background-image: linear-gradient(90deg,
-            #f59e0b 0%,
-            #fbbf24 25%,
-            #fcd34d 50%,
-            #fbbf24 75%,
-            #f59e0b 100%
-          );
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: shine 2s linear infinite;
-          text-align: center;
-        }
         .shiny-admin-text {
           background-image: linear-gradient(90deg,
             #7f1d1d 0%,
