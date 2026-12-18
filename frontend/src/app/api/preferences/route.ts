@@ -1,10 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
+import { Ratelimit } from "@upstash/ratelimit";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
 });
+
+// Rate limiters
+let ratelimitPerMin: Ratelimit | null = null;
+let ratelimitPerDay: Ratelimit | null = null;
+
+function getRatelimiters() {
+  if (!ratelimitPerMin) {
+    ratelimitPerMin = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(30, "1 m"), // 30 requests per minute
+      prefix: "ru_preferences:min",
+    });
+    ratelimitPerDay = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(100, "1 d"), // 100 per day
+      prefix: "ru_preferences:day",
+    });
+  }
+  return { ratelimitPerMin: ratelimitPerMin!, ratelimitPerDay: ratelimitPerDay! };
+}
+
+function getClientIP(request: NextRequest): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown"
+  );
+}
 
 interface PreferenceResponse {
   deviceId: string;
@@ -16,6 +45,21 @@ interface PreferenceResponse {
 // POST - Submit preference response
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting
+    const ip = getClientIP(request);
+    const { ratelimitPerMin, ratelimitPerDay } = getRatelimiters();
+    const [minResult, dayResult] = await Promise.all([
+      ratelimitPerMin.limit(ip),
+      ratelimitPerDay.limit(ip),
+    ]);
+    
+    if (!minResult.success || !dayResult.success) {
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const { deviceId, question, response } = await request.json();
 
     if (!deviceId || !question || !response) {
@@ -76,6 +120,18 @@ export async function POST(request: NextRequest) {
 // GET - Get preference responses (admin only)
 export async function GET(request: NextRequest) {
   try {
+    // Rate limiting for GET requests too
+    const ip = getClientIP(request);
+    const { ratelimitPerMin } = getRatelimiters();
+    const minResult = await ratelimitPerMin.limit(ip);
+    
+    if (!minResult.success) {
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const question = searchParams.get('question');
 

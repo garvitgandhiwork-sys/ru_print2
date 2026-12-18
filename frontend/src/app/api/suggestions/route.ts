@@ -1,10 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
+import { Ratelimit } from "@upstash/ratelimit";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
 });
+
+// Rate limiters
+let ratelimitPerMin: Ratelimit | null = null;
+let ratelimitPerDay: Ratelimit | null = null;
+
+function getRatelimiters() {
+  if (!ratelimitPerMin) {
+    ratelimitPerMin = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(20, "1 m"), // 20 requests per minute
+      prefix: "ru_suggestions:min",
+    });
+    ratelimitPerDay = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(50, "1 d"), // 50 per day
+      prefix: "ru_suggestions:day",
+    });
+  }
+  return { ratelimitPerMin: ratelimitPerMin!, ratelimitPerDay: ratelimitPerDay! };
+}
+
+function getClientIP(request: NextRequest): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown"
+  );
+}
 
 const VALID_MEAL_TYPES = ['breakfast', 'lunch', 'snacks', 'dinner'] as const;
 type MealType = typeof VALID_MEAL_TYPES[number];
@@ -21,6 +50,21 @@ function isValidMealType(value: string): value is MealType {
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting
+    const ip = getClientIP(request);
+    const { ratelimitPerMin, ratelimitPerDay } = getRatelimiters();
+    const [minResult, dayResult] = await Promise.all([
+      ratelimitPerMin.limit(ip),
+      ratelimitPerDay.limit(ip),
+    ]);
+    
+    if (!minResult.success || !dayResult.success) {
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json() as { mealType?: string; dishes?: string[]; deviceId?: string };
     const { mealType, dishes, deviceId } = body;
 
@@ -77,6 +121,18 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
+    // Rate limiting for GET requests
+    const ip = getClientIP(request);
+    const { ratelimitPerMin } = getRatelimiters();
+    const minResult = await ratelimitPerMin.limit(ip);
+    
+    if (!minResult.success) {
+      return NextResponse.json(
+        { success: false, message: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const mealType = searchParams.get('mealType');
 
