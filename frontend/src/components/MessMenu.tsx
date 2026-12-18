@@ -215,7 +215,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "🥛 Milk (9:45-10:45 PM)",
       "Green Salad",
       "Dhaba Dal",
-      "Kadhai Paneer",
+      "Aloo Beans",
       "Tomato Curry",
       "Jeera Rice",
       "Chapati"
