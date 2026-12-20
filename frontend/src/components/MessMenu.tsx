@@ -281,7 +281,8 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Rasam",
       "Jeera Rice",
       "Bhature",
-      "Mango Mousse"
+      "Mango Mousse",
+      "Sweet Lassi"
     ],
     "snacks": [
       "Veg Pizza",
