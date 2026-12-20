@@ -11,11 +11,15 @@ const rateLimitStore = new Map<string, RateLimitEntry>();
 // Clean up old entries every 5 minutes
 setInterval(() => {
   const now = Date.now();
-  for (const [key, value] of rateLimitStore.entries()) {
+  const entriesToDelete: string[] = [];
+  
+  rateLimitStore.forEach((value, key) => {
     if (now > value.resetTime) {
-      rateLimitStore.delete(key);
+      entriesToDelete.push(key);
     }
-  }
+  });
+  
+  entriesToDelete.forEach(key => rateLimitStore.delete(key));
 }, 5 * 60 * 1000);
 
 export interface RateLimitConfig {
