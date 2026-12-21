@@ -350,7 +350,7 @@ function getServingSlot(minutesSinceMidnight: number): string | null {
   return slot ? slot.key : null;
 }
 
-// ─── Animated postage-stamp meal icon (animation disabled) ───────────
+// ─── Animated postage-stamp meal icon (pure CSS, see globals.css) ───────────
 function MealStamp({
   mealKey,
   Icon,
@@ -369,6 +369,7 @@ function MealStamp({
     <span
       className={`meal-stamp meal-stamp--${mealKey}${small ? " meal-stamp--sm" : ""}`}
       data-live={live || undefined}
+      style={delay ? { animationDelay: `${delay}ms` } : undefined}
       aria-hidden
     >
       {hasSteam && (
@@ -1029,7 +1030,7 @@ export function MessMenu() {
     return [{ key: "today", label: "Today", day: MENU[dayName] ? dayName : "" }];
   }, [now?.getDate()]);
 
-  // Disable right-click and dev tools - optimized
+  // Disable right-click and dev tools
   useEffect(() => {
     const handleContextMenu = (e: MouseEvent) => { e.preventDefault(); };
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1039,8 +1040,8 @@ export function MessMenu() {
         (e.ctrlKey && e.key === 'U')
       ) e.preventDefault();
     };
-    document.addEventListener('contextmenu', handleContextMenu, { passive: false });
-    document.addEventListener('keydown', handleKeyDown, { passive: false });
+    document.addEventListener('contextmenu', handleContextMenu);
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('contextmenu', handleContextMenu);
       document.removeEventListener('keydown', handleKeyDown);
@@ -1153,28 +1154,22 @@ export function MessMenu() {
     setSubmittedMeals(submitted);
   }, [now, selectedDay]);
 
-  // Auto-refresh PWA - optimized
+  // Auto-refresh PWA
   useEffect(() => {
-    // Only run in PWA mode
-    if (!window.matchMedia("(display-mode: standalone)").matches && !(window.navigator as any).standalone) {
-      return;
-    }
-
     const handleVisibility = () => {
-      if (document.visibilityState !== "visible") return;
-      
-      const lastReload = localStorage.getItem("last_pwa_reload");
-      const now = Date.now();
-      const threeMinutes = 3 * 60 * 1000;
-      
-      if (!lastReload || now - parseInt(lastReload) > threeMinutes) {
-        localStorage.setItem("last_pwa_reload", now.toString());
-        window.location.reload();
+      if (document.visibilityState === "visible") {
+        if (window.matchMedia("(display-mode: standalone)").matches || (window.navigator as any).standalone === true) {
+          const lastReload = localStorage.getItem("last_pwa_reload");
+          const now = Date.now();
+          if (!lastReload || now - parseInt(lastReload) > 3 * 60 * 1000) {
+            localStorage.setItem("last_pwa_reload", now.toString());
+            window.location.reload();
+          }
+        }
       }
     };
-
     handleVisibility();
-    document.addEventListener("visibilitychange", handleVisibility, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
@@ -1189,18 +1184,13 @@ export function MessMenu() {
 
   // Skeleton — same outer layout, only cards shimmer
   if (!now) return (
-    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12" style={{
-      backgroundImage: 'url(/winter_background.png)',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundAttachment: 'scroll'
-    }}>
+    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12">
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <img
-                src="/winter.png"
+                src="/doom.png"
                 alt=""
                 width={40}
                 height={40}
@@ -1228,19 +1218,14 @@ export function MessMenu() {
   );
 
   return (
-    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12" style={{
-      backgroundImage: 'url(/winter_background.png)',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundAttachment: 'scroll'
-    }}>
+    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12">
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               {/* Profile avatar */}
               <img
-                src="/winter.png"
+                src="/doom.png"
                 alt=""
                 width={40}
                 height={40}
@@ -1248,10 +1233,10 @@ export function MessMenu() {
               />
               <div className="flex items-center gap-1.5">
                 <div className="leading-none">
-                  <span className="block font-display text-xl text-white font-bold drop-shadow-lg">
+                  <span className="block font-display text-xl text-foreground">
                     {isViewingToday ? "TODAY" : viewingDay.toUpperCase()}
                   </span>
-                  <span className="block mt-1 text-[11px] text-white drop-shadow-md">
+                  <span className="block mt-1 text-[11px] text-muted-foreground">
                     {isViewingToday ? dateLabel : "Mess menu"}
                   </span>
                 </div>
@@ -1264,7 +1249,7 @@ export function MessMenu() {
               {!isViewingToday && (
                 <button
                   onClick={() => setSelectedDay(todayDayName)}
-                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-black bg-white drop-shadow-md hover:bg-white/90"
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-primary"
                 >
                   Go to Today
                 </button>
@@ -1291,13 +1276,13 @@ export function MessMenu() {
                   onClick={() => { setSelectedDay(day); setExpandedSlot(""); }}
                   className={`flex-1 flex flex-col items-center justify-center gap-1 h-10 rounded-lg text-xs font-semibold transition-colors ${
                     isSelected
-                      ? "bg-blue-600 text-white shadow-lg"
-                      : "text-black bg-white backdrop-blur-sm active:bg-white/90 hover:bg-white drop-shadow-md"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground active:bg-muted/50"
                   }`}
                 >
                   <span className="leading-none">{day.slice(0, 3)}</span>
                   {isToday && (
-                    <span className={`h-1 w-1 rounded-full ${isSelected ? "bg-white" : "bg-blue-600"}`} />
+                    <span className={`h-1 w-1 rounded-full ${isSelected ? "bg-primary-foreground" : "bg-primary"}`} />
                   )}
                 </button>
               );
@@ -1308,10 +1293,10 @@ export function MessMenu() {
         {/* ── Meal Cards ── */}
         <div className="flex flex-col gap-4">
           {!menuForDay ? (
-            <div className="p-10 rounded-3xl border border-dashed border-blue-300 bg-white/80 backdrop-blur-sm text-center space-y-2">
-              <Sparkles className="h-9 w-9 text-blue-500 mx-auto opacity-60" />
-              <h4 className="font-bold text-base text-blue-700">Soon to be updated</h4>
-              <p className="text-xs text-blue-600">
+            <div className="p-10 rounded-3xl border border-dashed border-border bg-card/40 text-center space-y-2">
+              <Sparkles className="h-9 w-9 text-primary mx-auto opacity-60" />
+              <h4 className="font-bold text-base">Soon to be updated</h4>
+              <p className="text-xs text-muted-foreground">
                 Menu for {viewingDay} will be uploaded soon.
               </p>
             </div>
@@ -1332,10 +1317,10 @@ export function MessMenu() {
                     className="w-full px-4 py-3 flex items-center justify-between gap-3 cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <MealStamp mealKey={key} Icon={Icon} live={isLive} delay={0} />
+                      <MealStamp mealKey={key} Icon={Icon} live={isLive} delay={idx * 90} />
                       <div className="min-w-0">
-                        <h4 className="font-semibold text-base leading-none text-black">{label}</h4>
-                        <span className="block mt-1.5 text-xs text-black">{time}</span>
+                        <h4 className="font-semibold text-base leading-none">{label}</h4>
+                        <span className="block mt-1.5 text-xs text-muted-foreground">{time}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -1381,7 +1366,7 @@ export function MessMenu() {
                               {special.map((item, i) => (
                                 <span
                                   key={i}
-                                  className="inline-flex items-center gap-1.5 px-1 py-1.5 rounded-md text-xs font-bold text-blue-700 dark:text-blue-500"
+                                  className="inline-flex items-center gap-1.5 px-1 py-1.5 rounded-md text-xs font-bold text-primary dark:text-rose-400"
                                 >
                                   <span className="shrink-0 text-[9px] leading-none opacity-70">★</span>
                                   {item}
@@ -1401,7 +1386,7 @@ export function MessMenu() {
                               {regular.map((item, i) => (
                                 <span
                                   key={i}
-                                  className="inline-flex items-center gap-1.5 px-1 py-1 text-xs text-blue-600 dark:text-blue-400"
+                                  className="inline-flex items-center gap-1.5 px-1 py-1 text-xs text-muted-foreground"
                                 >
                                   <span className="shrink-0 opacity-50">·</span>
                                   {item}
@@ -1432,9 +1417,9 @@ export function MessMenu() {
                           disabled={!isMealAllowed(key, viewingDay) || isFeedbackSubmitted(key, viewingDay)}
                           className={`mt-3 w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                             isFeedbackSubmitted(key, viewingDay)
-                              ? 'text-green-600 dark:text-green-400 cursor-default bg-green-50'
+                              ? 'text-green-600 dark:text-green-400 cursor-default'
                               : isMealAllowed(key, viewingDay) 
-                                ? 'border border-blue-300 text-blue-700 bg-blue-50 active:bg-blue-100' 
+                                ? 'border border-border text-foreground active:bg-muted/50' 
                                 : 'border border-border/50 text-muted-foreground/50 cursor-not-allowed'
                           }`}
                         >
@@ -1576,9 +1561,9 @@ export function MessMenu() {
         </div>
         )}
 
-        <p className="mt-4 text-xs text-white drop-shadow-md">
+        <p className="mt-4 text-xs text-muted-foreground">
           Made with <span aria-label="love">❤️</span> by{" "}
-          <span className="font-semibold text-white">Garvit Gandhi</span>
+          <span className="font-semibold text-foreground">Garvit Gandhi</span>
         </p>
 
       </div>

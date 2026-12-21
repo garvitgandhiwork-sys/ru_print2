@@ -1,24 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
-  
-  // Image optimization
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 60,
-  },
-
-  // Compression
-  compress: true,
-
-  // Performance optimizations
-  swcMinify: true,
-  
-  // Remove unused code
-  experimental: {
-    optimizePackageImports: ['lucide-react'],
-  },
-
   async headers() {
     return [
       {
@@ -52,16 +33,6 @@ const nextConfig = {
               "frame-src https://challenges.cloudflare.com",
               "frame-ancestors 'none'",
             ].join('; '),
-          },
-        ],
-      },
-      {
-        source: '/:all*(svg|jpg|png|webp|avif)',
-        locale: false,
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
           },
         ],
       },
