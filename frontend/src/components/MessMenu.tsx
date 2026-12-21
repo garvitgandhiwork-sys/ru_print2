@@ -1193,7 +1193,7 @@ export function MessMenu() {
       backgroundImage: 'url(/winter_background.png)',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
-      backgroundAttachment: 'fixed'
+      backgroundAttachment: 'scroll'
     }}>
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">
@@ -1232,7 +1232,7 @@ export function MessMenu() {
       backgroundImage: 'url(/winter_background.png)',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
-      backgroundAttachment: 'fixed'
+      backgroundAttachment: 'scroll'
     }}>
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">

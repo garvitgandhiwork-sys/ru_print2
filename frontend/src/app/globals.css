@@ -8,9 +8,16 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Reduce repaints */
+/* Reduce repaints and improve scroll performance */
 img, video {
   content-visibility: auto;
+}
+
+/* Optimize background rendering */
+.retro-paper {
+  will-change: scroll-position;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 @layer base {
