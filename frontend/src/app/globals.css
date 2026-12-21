@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Performance optimization */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce repaints */
+img, video {
+  content-visibility: auto;
+}
+
 @layer base {
   :root {
     --background: 142 25% 92%;
