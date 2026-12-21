@@ -37,9 +37,9 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Bread/Butter/Jam"
     ],
     "lunch": [
-      "Plain Curd",
+      "Raita",
       "Green Salad",
-      "Makhana Matar",
+      "Aloo Gobhi",
       "Arhar Dal",
       "Rasam",
       "Jeera Rice",
