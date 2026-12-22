@@ -21,7 +21,7 @@ const PREFERENCE_QUESTIONS: Array<{ id: string; question: string }> = [
   // Questions removed for now
 ];
 
-// ─── Mess Menu Data (Week: Latest Update) ─────────────────────
+// ─── Mess Menu Data (Week: 21-27 Dec 2026, FSSAI License No. - 10824020000130) ─────────────────────
 const MENU: Record<string, Record<string, string[]>> = {
   "Monday": {
     "breakfast": [
@@ -37,9 +37,9 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Bread/Butter/Jam"
     ],
     "lunch": [
-      "Raita",
+      "Plain Curd",
       "Green Salad",
-      "Aloo Gobhi",
+      "Aloo Gobi Masala",
       "Arhar Dal",
       "Rasam",
       "Jeera Rice",
@@ -53,10 +53,10 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Tea (D)"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
       "Achari Aloo",
-      "Lobia Dal",
+      "Dal Makhani",
+      "Soup",
       "Rice",
       "Chapati"
     ]
@@ -67,7 +67,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Dalia",
       "Muesli",
       "Aloo Parantha",
-      "Mint Chutney",
+      "Mint Chutney, Curd",
       "Hot Milk (D)",
       "Cold Milk (D)",
       "Tea (D)",
@@ -78,7 +78,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Plain Curd",
       "Green Salad",
       "Soya Matar",
-      "Dal Makhani",
+      "Mix Yellow Dal",
       "Sambar",
       "Rice",
       "Chapati"
@@ -91,10 +91,10 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Coffee Powder"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
       "Aloo Gobhi",
       "Black Chana",
+      "Soup",
       "Rice",
       "Chapati",
       "Seviya Kheer"
@@ -121,7 +121,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Rasam",
       "Jeera Rice",
       "Chapati",
-      "Ice Cream"
+      "Gajar Ka Halwa"
     ],
     "snacks": [
       "Dabeli",
@@ -130,10 +130,10 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Tea (D)"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
       "Ghiya Masala",
       "Pindi Chole",
+      "Soup",
       "Rice",
       "Chapati"
     ]
@@ -144,7 +144,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Dalia",
       "Chocos",
       "Pav",
-      "Misal",
+      "Bhaji",
       "Hot Milk (D)",
       "Cold Milk (D)",
       "Tea (D)",
@@ -168,11 +168,11 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Coffee Powder"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
-      "Chilli Tofu",
-      "Green Moong Dal",
-      "Noodles",
+      "Diwani Handi",
+      "Dal Tadka",
+      "Soup",
+      "Jeera Rice",
       "Chapati",
       "Mango Mousse"
     ]
@@ -180,10 +180,10 @@ const MENU: Record<string, Record<string, string[]>> = {
   "Friday": {
     "breakfast": [
       "Fruits",
-      "Sprouts",
+      "Coleslaw Sandwich",
       "Muesli",
-      "Seviyan Upma",
-      "Tomato Garlic Chutney",
+      "Kulcha",
+      "Matara",
       "Hot Milk (D)",
       "Cold Milk (D)",
       "Tea (D)",
@@ -207,11 +207,11 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Tea (D)"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
-      "Diwani Handi",
-      "Dal Tadka",
-      "Jeera Rice",
+      "Manchurian Gravy",
+      "Green Moong Dal",
+      "Soup",
+      "Noodles",
       "Chapati"
     ]
   },
@@ -233,7 +233,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Lachha Onion",
       "Mirch Ka Salan",
       "Tomato Garlic Chutney",
-      "Rasam",
+      "Dhaba Dal",
       "Veg Biryani",
       "Chapati"
     ],
@@ -245,10 +245,10 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Coffee Powder"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
       "Paneer Butter Masala",
       "Red Malka",
+      "Soup",
       "Rice",
       "Chapati",
       "Butter Scotch Ice Cream"
@@ -259,8 +259,8 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Fruits",
       "Macaroni",
       "Cornflakes",
-      "Kulcha",
-      "Matara",
+      "Sooji Upma",
+      "Tomato Garlic Chutney",
       "Hot Milk (D)",
       "Cold Milk (D)",
       "Tea (D)",
@@ -268,7 +268,7 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Bread/Butter/Jam"
     ],
     "lunch": [
-      "Raita",
+      "Sweet Lassi",
       "Green Salad",
       "Chatpati Aloo",
       "Choley",
@@ -284,10 +284,10 @@ const MENU: Record<string, Record<string, string[]>> = {
       "Tea (D)"
     ],
     "dinner": [
-      "Soup",
       "Green Salad",
       "Aloo Methi",
       "Mix Dal",
+      "Soup",
       "Steamed Rice",
       "Chapati"
     ]
