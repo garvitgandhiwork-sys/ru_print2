@@ -21,7 +21,7 @@ const PREFERENCE_QUESTIONS: Array<{ id: string; question: string }> = [
   // Questions removed for now
 ];
 
-// ─── Mess Menu Data (Week: 21-27 Dec 2026, FSSAI License No. - 10824020000130) ─────────────────────
+// ─── Mess Menu Data (Week: 21-27 Dec 2026) ─────────────────────
 const MENU: Record<string, Record<string, string[]>> = {
   "Monday": {
     "breakfast": [
