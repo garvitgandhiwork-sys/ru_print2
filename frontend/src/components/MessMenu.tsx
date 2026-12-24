@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { SnowCap, SnowScene, WinterSky } from "@/components/Snow";
 import { useRouter } from "next/navigation";
 import {
   Coffee,
@@ -1184,13 +1185,14 @@ export function MessMenu() {
 
   // Skeleton — same outer layout, only cards shimmer
   if (!now) return (
-    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12">
+    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-20">
+      <WinterSky />
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <img
-                src="/doom.png"
+                src="/doom-avatar.png"
                 alt=""
                 width={40}
                 height={40}
@@ -1218,14 +1220,16 @@ export function MessMenu() {
   );
 
   return (
-    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-12">
+    <div className="retro-paper min-h-screen w-full bg-background text-foreground flex flex-col items-center justify-start pb-20">
+      <WinterSky />
+      <SnowScene />
       <div className="w-full max-w-md px-4 py-4 flex flex-col gap-4">
         <header className="pb-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               {/* Profile avatar */}
               <img
-                src="/doom.png"
+                src="/doom-avatar.png"
                 alt=""
                 width={40}
                 height={40}
@@ -1311,6 +1315,7 @@ export function MessMenu() {
                   key={key}
                   className="retro-card"
                 >
+                  <SnowCap />
                   {/* Card Header */}
                   <div
                     onClick={() => setExpandedSlot(isExpanded ? "" : key)}
@@ -1366,7 +1371,7 @@ export function MessMenu() {
                               {special.map((item, i) => (
                                 <span
                                   key={i}
-                                  className="inline-flex items-center gap-1.5 px-1 py-1.5 rounded-md text-xs font-bold text-primary dark:text-rose-400"
+                                  className="inline-flex items-center gap-1.5 px-1 py-1.5 rounded-md text-xs font-bold text-primary"
                                 >
                                   <span className="shrink-0 text-[9px] leading-none opacity-70">★</span>
                                   {item}

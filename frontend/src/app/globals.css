@@ -4,88 +4,99 @@
 
 @layer base {
   :root {
-    --background: 142 25% 92%;
-    --foreground: 142 60% 10%;
+    --background: 207 62% 88%;
+    --foreground: 216 55% 14%;
 
-    --card: 142 20% 96%;
-    --card-foreground: 142 60% 10%;
+    --card: 205 75% 97%;
+    --card-foreground: 216 55% 14%;
 
-    --popover: 142 20% 96%;
-    --popover-foreground: 142 60% 10%;
+    --popover: 205 75% 97%;
+    --popover-foreground: 216 55% 14%;
 
-    --primary: 142 55% 28%;
-    --primary-foreground: 45 100% 90%;
+    --primary: 213 74% 36%;
+    --primary-foreground: 205 100% 98%;
 
-    --secondary: 45 85% 65%;
-    --secondary-foreground: 142 60% 10%;
+    --secondary: 200 70% 82%;
+    --secondary-foreground: 216 55% 14%;
 
-    --muted: 142 20% 88%;
-    --muted-foreground: 142 30% 35%;
+    --muted: 207 45% 84%;
+    --muted-foreground: 214 32% 32%;
 
-    --accent: 45 90% 55%;
-    --accent-foreground: 142 60% 10%;
+    --accent: 199 75% 78%;
+    --accent-foreground: 216 55% 14%;
 
-    --destructive: 0 70% 50%;
+    --destructive: 352 72% 44%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 142 25% 75%;
-    --input: 142 25% 75%;
-    --ring: 142 55% 28%;
+    --border: 208 40% 76%;
+    --input: 208 40% 76%;
+    --ring: 213 74% 36%;
     --radius: 0.5rem;
 
-    --chart-1: 142 55% 28%;
-    --chart-2: 45 90% 55%;
-    --chart-3: 142 45% 38%;
-    --chart-4: 45 80% 65%;
-    --chart-5: 142 35% 45%;
+    --chart-1: 213 74% 36%;
+    --chart-2: 195 75% 45%;
+    --chart-3: 352 72% 48%;
+    --chart-4: 200 70% 65%;
+    --chart-5: 230 45% 55%;
 
-    --ink: 142 60% 15%;
+    --ink: 216 55% 20%;
+
+    --sky-top: 209 72% 72%;
+    --sky-bottom: 203 70% 93%;
+    --hill-far: 207 45% 78%;
+    --hill-near: 209 38% 64%;
+    --moon: 45 100% 95%;
   }
 
   .dark {
-    --background: 142 30% 6%;
-    --foreground: 45 85% 88%;
+    --background: 220 48% 9%;
+    --foreground: 206 60% 94%;
 
-    --card: 142 25% 10%;
-    --card-foreground: 45 85% 88%;
+    --card: 218 38% 15%;
+    --card-foreground: 206 60% 94%;
 
-    --popover: 142 25% 10%;
-    --popover-foreground: 45 85% 88%;
+    --popover: 218 38% 15%;
+    --popover-foreground: 206 60% 94%;
 
-    --primary: 142 60% 35%;
-    --primary-foreground: 45 100% 92%;
+    --primary: 200 88% 68%;
+    --primary-foreground: 220 60% 10%;
 
-    --secondary: 45 90% 60%;
-    --secondary-foreground: 142 30% 8%;
+    --secondary: 214 38% 28%;
+    --secondary-foreground: 206 60% 94%;
 
-    --muted: 142 20% 15%;
-    --muted-foreground: 45 50% 65%;
+    --muted: 217 32% 23%;
+    --muted-foreground: 208 32% 74%;
 
-    --accent: 142 35% 18%;
-    --accent-foreground: 45 95% 85%;
+    --accent: 214 40% 26%;
+    --accent-foreground: 206 60% 94%;
 
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 45 100% 92%;
+    --destructive: 354 82% 68%;
+    --destructive-foreground: 220 60% 10%;
 
-    --border: 142 25% 20%;
-    --input: 142 25% 20%;
-    --ring: 142 60% 35%;
+    --border: 215 32% 29%;
+    --input: 215 32% 29%;
+    --ring: 200 88% 68%;
 
-    --chart-1: 142 60% 35%;
-    --chart-2: 45 90% 60%;
-    --chart-3: 142 50% 45%;
-    --chart-4: 45 85% 70%;
-    --chart-5: 142 40% 50%;
+    --chart-1: 200 88% 68%;
+    --chart-2: 180 55% 60%;
+    --chart-3: 354 82% 68%;
+    --chart-4: 215 60% 70%;
+    --chart-5: 245 55% 72%;
 
-    --ink: 45 70% 75%;
+    --ink: 206 50% 80%;
+
+    --sky-top: 224 58% 8%;
+    --sky-bottom: 211 48% 24%;
+    --hill-far: 214 42% 19%;
+    --hill-near: 217 46% 12%;
+    --moon: 48 60% 90%;
   }
 }
 
 @layer base {
   html,
   body {
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
     font-family: var(--font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
     font-feature-settings: "cv11", "ss01";
@@ -101,25 +112,80 @@
   }
 }
 
-/* ─── Retro / stamp theme ───────────────────────────────────────────
+/* ─── Winter theme ───────────────────────────────────────────
    Everything below animates only transform + opacity (GPU-composited),
-   so it stays smooth on low-end phones. No JS, no images. */
+   so it stays smooth on low-end phones. Snow lives in components/Snow.tsx. */
 
-/* grid paper — doom-themed green tinted grid */
+/* Own stacking context: sky behind the content, snow above it, dialogs on top */
 .retro-paper {
-  background-color: hsl(var(--background));
-  background-image:
-    linear-gradient(hsl(142 40% 25% / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(142 40% 25% / 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: -1px -1px;
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.winter-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(hsl(var(--sky-top)), hsl(var(--sky-bottom)) 80%);
+}
+.winter-sky svg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 34%;
+  aspect-ratio: 2 / 1;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.winter-far { fill: hsl(var(--hill-far)); }
+.winter-near { fill: hsl(var(--hill-near)); }
+.winter-moon {
+  position: absolute;
+  bottom: 33%;
+  right: 14%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff, hsl(var(--moon)));
+  opacity: 0.75;
+}
+
+.snow-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* offsets cover the card's 1.5px border */
+.snow-cap {
+  position: absolute;
+  top: -17.5px;
+  left: -1.5px;
+  width: calc(100% + 3px);
+  height: 32px;
+  pointer-events: none;
+}
+.snow-cap-hit {
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .retro-card {
+  position: relative;
   background: hsl(var(--card));
-  border: 1.5px solid hsl(142 30% 35% / 0.3);
+  border: 1.5px solid hsl(var(--border));
   border-radius: 16px;
-  box-shadow: 0 2px 8px hsl(142 50% 10% / 0.1);
+  box-shadow: 0 3px 10px hsl(216 60% 20% / 0.14);
 }
 
 .retro-btn {
@@ -238,7 +304,6 @@
 
 
 
-.dark .rubber-stamp { color: #fb7185; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes bob {
