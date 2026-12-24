@@ -7,7 +7,8 @@ import { useEffect, useRef } from "react";
    <SnowCap />     snow that piles up on the top edge of its parent card
    <SnowScene />   falling flakes, the ground drift, and rolling snowballs
 
-   Tap a card's snow, or any empty part of the page, to roll a snowball.
+   Snowballs fall by themselves at random. Tapping a card's snow, or any empty
+   part of the page, rolls one too.
 
    Each cap has its own small canvas inside the card, so it scrolls with the
    card natively instead of chasing it from JS. Caps repaint only when their
@@ -225,6 +226,7 @@ export function SnowScene() {
     let last = 0;
     let tick = 0;
     let slowFrames = 0;
+    let nextBall = 1.5; // seconds until a snowball falls by itself
 
     const groundAt = (x: number) => ground[clamp(Math.round(x / COL), 0, ground.length - 1)] || 0;
     const groundLimit = () => GROUND_MAX;
@@ -313,6 +315,23 @@ export function SnowScene() {
       const x = clamp(clientX - cap.left, 14, cap.width - 14);
       const dir = x < cap.width / 2 ? 1 : -1; // the long way, to gather more snow
       addBall({ x, y: 0, r: 5, vx: dir * 60, vy: 0, angle: 0, travelled: 0, cap });
+    };
+
+    /** A snowball nobody asked for: off a random card, or out of the sky. */
+    const dropRandomBall = () => {
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const visible = Array.from(caps).filter((c) => c.width && c.top > 0 && c.top < H);
+      if (visible.length && Math.random() < 0.5) {
+        const cap = visible[Math.floor(Math.random() * visible.length)];
+        const x = cap.width * (0.15 + Math.random() * 0.7);
+        addBall({ x, y: 0, r: 4 + Math.random() * 3, vx: dir * 50, vy: 0, angle: 0, travelled: 0, cap });
+      } else {
+        const r = 6 + Math.random() * 9;
+        const x = r + Math.random() * (W - r * 2);
+        addBall({
+          x, y: -r * 2, r, vx: dir * (20 + Math.random() * 70), vy: 0, angle: 0, travelled: 0, cap: null,
+        });
+      }
     };
 
     const onClick = (e: MouseEvent) => {
@@ -408,6 +427,11 @@ export function SnowScene() {
         }
       }
 
+      nextBall -= dt;
+      if (nextBall <= 0) {
+        nextBall = 1.5 + Math.random() * 4;
+        if (balls.length < 4) dropRandomBall();
+      }
       balls = balls.filter((b) => stepBall(b, dt));
       for (const p of puffs) {
         p.vy += 480 * dt;
