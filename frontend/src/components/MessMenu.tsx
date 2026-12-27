@@ -330,10 +330,10 @@ function isRegular(item: string): boolean {
 }
 
 const MEAL_SLOTS = [
-  { key: "breakfast", label: "Breakfast", time: "07:30 - 09:30 AM", icon: Croissant, color: "text-amber-500", start: 450,  end: 570  },
-  { key: "lunch",     label: "Lunch",     time: "12:00 - 02:30 PM", icon: Utensils,  color: "text-orange-500", start: 720,  end: 870  },
-  { key: "snacks",    label: "Snacks",    time: "04:30 - 06:30 PM", icon: Coffee,    color: "text-purple-500", start: 990,  end: 1110 },
-  { key: "dinner",    label: "Dinner",    time: "07:30 - 09:30 PM", icon: Soup,      color: "text-blue-500",   start: 1170, end: 1290 },
+  { key: "breakfast", label: "Breakfast", time: "08:00 - 09:30 AM", icon: Croissant, color: "text-amber-500", start: 480,  end: 570  },
+  { key: "lunch",     label: "Lunch",     time: "12:30 - 02:00 PM", icon: Utensils,  color: "text-orange-500", start: 750,  end: 840  },
+  { key: "snacks",    label: "Snacks",    time: "04:30 - 05:30 PM", icon: Coffee,    color: "text-purple-500", start: 990,  end: 1050 },
+  { key: "dinner",    label: "Dinner",    time: "07:30 - 09:00 PM", icon: Soup,      color: "text-blue-500",   start: 1170, end: 1260 },
 ] as const;
 
 function getLiveSlot(minutesSinceMidnight: number): string {
