@@ -1,0 +1,20 @@
+
+> orientation-frontend@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 1104ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1206ms (518 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 200 in 1310ms
+ ✓ Compiled in 190ms (504 modules)
+ GET / 200 in 15ms
+ GET / 200 in 13ms
+ ✓ Compiled /_error in 342ms (731 modules)
+ GET / 404 in 410ms
+ GET /_next/static/css/app/layout.css?v=1798704560979 404 in 27ms
+ GET /_next/static/css/app/layout.css?v=1798704560979 404 in 10ms

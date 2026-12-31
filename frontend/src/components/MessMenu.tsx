@@ -1571,6 +1571,10 @@ export function MessMenu() {
           <span className="font-semibold text-foreground">Garvit Gandhi</span>
         </p>
 
+        <p className="mt-2 text-xs text-black dark:text-white">
+          Due to shortage of LPG we are shifting to puris.
+        </p>
+
       </div>
 
 
